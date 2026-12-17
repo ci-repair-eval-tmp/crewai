@@ -20,31 +20,31 @@ jobs:
         python-version: ['3.10']
         group: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Install uv
-      uses: astral-sh/setup-uv@v3
-      with:
-        enable-cache: true
-        cache-dependency-glob: |
-          **/pyproject.toml
-          **/uv.lock
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            **/uv.lock
 
-    - name: Set up Python ${{ matrix.python-version }}
-      run: uv python install ${{ matrix.python-version }}
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
 
-    - name: Install the project
-      run: uv sync --dev --all-extras
+      - name: Install the project
+        run: uv sync --dev --all-extras
 
-    - name: Run tests (group ${{ matrix.group }} of 8)
-      run: |-
-        uv run pytest \
-          --block-network \
-          --timeout=30 \
-          -vv \
-          --splits 8 \
-          --group ${{ matrix.group }} \
-          --durations=10 \
-          -n auto \
-          --maxfail=3
+      - name: Run tests (group ${{ matrix.group }} of 8)
+        run: |
+          uv run pytest \
+            --block-network \
+            --timeout=30 \
+            -vv \
+            --splits 8 \
+            --group ${{ matrix.group }} \
+            --durations=10 \
+            -n auto \
+            --maxfail=3
