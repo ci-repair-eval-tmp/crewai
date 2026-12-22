@@ -44,3 +44,7 @@ def test_multimodal_agent_with_image_url():
     )
 
     crew = Crew(agents=[expert_analyst], tasks=[inspection_task])
+
+    # Verify the crew was built with the multimodal agent and its task
+    assert len(crew.agents) == 1
+    assert len(crew.tasks) == 1
