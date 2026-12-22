@@ -378,10 +378,17 @@ class EventListener(BaseEventListener):
 
         @crewai_event_bus.on(LLMGuardrailStartedEvent)
         def on_llm_guardrail_started(source, event: LLMGuardrailStartedEvent):
+            # The event normalizes the guardrail to a string in __init__, but the
+            # field type is still a union, so coerce it before slicing.
+            guardrail_description = (
+                event.guardrail
+                if isinstance(event.guardrail, str)
+                else str(event.guardrail)
+            )
             guardrail_name = (
-                event.guardrail[:50] + "..."
-                if len(event.guardrail) > 50
-                else event.guardrail
+                guardrail_description[:50] + "..."
+                if len(guardrail_description) > 50
+                else guardrail_description
             )
 
             self.formatter.handle_guardrail_started(guardrail_name, event.retry_count)
