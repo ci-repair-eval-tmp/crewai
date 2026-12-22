@@ -1,4 +1,6 @@
-from typing import Any, Callable, Optional, Union
+from typing import Any, Callable, Optional
+
+from pydantic import field_validator
 
 from crewai.utilities.events.base_events import BaseEvent
 
@@ -7,28 +9,29 @@ class LLMGuardrailStartedEvent(BaseEvent):
     """Event emitted when a guardrail task starts
 
     Attributes:
-        guardrail: The guardrail callable or LLMGuardrail instance
+        guardrail: Description of the guardrail being evaluated. Callables are
+            normalized to their source and LLMGuardrail/HallucinationGuardrail
+            instances to their description.
         retry_count: The number of times the guardrail has been retried
     """
 
     type: str = "llm_guardrail_started"
-    guardrail: Union[str, Callable]
+    guardrail: str
     retry_count: int
 
-    def __init__(self, **data):
+    @field_validator("guardrail", mode="before")
+    @classmethod
+    def normalize_guardrail(cls, value: Any) -> str:
         from inspect import getsource
 
         from crewai.tasks.llm_guardrail import LLMGuardrail
         from crewai.tasks.hallucination_guardrail import HallucinationGuardrail
 
-        super().__init__(**data)
-
-        if isinstance(self.guardrail, LLMGuardrail) or isinstance(
-            self.guardrail, HallucinationGuardrail
-        ):
-            self.guardrail = self.guardrail.description.strip()
-        elif isinstance(self.guardrail, Callable):
-            self.guardrail = getsource(self.guardrail).strip()
+        if isinstance(value, (LLMGuardrail, HallucinationGuardrail)):
+            return value.description.strip()
+        if isinstance(value, Callable):
+            return getsource(value).strip()
+        return value
 
 
 class LLMGuardrailCompletedEvent(BaseEvent):
