@@ -34,7 +34,7 @@ def test_telemetry_enabled_by_default():
             assert telemetry.ready is True
 
 
-from opentelemetry import trace
+from opentelemetry import trace  # noqa: E402
 
 
 @patch("crewai.telemetry.telemetry.logger.error")
