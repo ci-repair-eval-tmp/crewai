@@ -17,7 +17,7 @@ import ast
 import inspect
 import textwrap
 from collections import defaultdict, deque
-from typing import Any, Deque, Dict, List, Optional, Set, Union
+from typing import Any, Deque, Dict, List, Optional, Set
 
 
 def get_possible_return_constants(function: Any) -> Optional[List[str]]:
@@ -364,7 +364,7 @@ def process_router_paths(flow, current, current_level, levels, queue):
         paths = flow._router_paths.get(current, [])
         for path in paths:
             for listener_name, (
-                condition_type,
+                _condition_type,
                 trigger_methods,
             ) in flow._listeners.items():
                 if path in trigger_methods:
