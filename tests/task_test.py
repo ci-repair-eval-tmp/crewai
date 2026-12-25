@@ -837,9 +837,7 @@ def test_interpolate_inputs():
 
 def test_interpolate_only():
     """Test the interpolate_only method for various scenarios including JSON structure preservation."""
-    task = Task(
-        description="Unused in this test", expected_output="Unused in this test"
-    )
+    # Removed unused task variable
 
     # Test JSON structure preservation
     json_string = '{"info": "Look at {placeholder}", "nested": {"val": "{nestedVal}"}}'
@@ -871,10 +869,7 @@ def test_interpolate_only():
 
 def test_interpolate_only_with_dict_inside_expected_output():
     """Test the interpolate_only method for various scenarios including JSON structure preservation."""
-    task = Task(
-        description="Unused in this test",
-        expected_output="Unused in this test: {questions}",
-    )
+    # Removed unused task variable
 
     json_string = '{"questions": {"main_question": "What is the user\'s name?", "secondary_question": "What is the user\'s age?"}}'
     result = interpolate_only(
@@ -1094,10 +1089,7 @@ def test_task_execution_times():
 
 
 def test_interpolate_with_list_of_strings():
-    task = Task(
-        description="Test list interpolation",
-        expected_output="List: {items}",
-    )
+    # Removed unused task variable
 
     # Test simple list of strings
     input_str = "Available items: {items}"
@@ -1112,10 +1104,7 @@ def test_interpolate_with_list_of_strings():
 
 
 def test_interpolate_with_list_of_dicts():
-    task = Task(
-        description="Test list of dicts interpolation",
-        expected_output="People: {people}",
-    )
+    # Removed unused task variable
 
     input_data = {
         "people": [
@@ -1137,10 +1126,7 @@ def test_interpolate_with_list_of_dicts():
 
 
 def test_interpolate_with_nested_structures():
-    task = Task(
-        description="Test nested structures",
-        expected_output="Company: {company}",
-    )
+    # Removed unused task variable
 
     input_data = {
         "company": {
@@ -1165,10 +1151,7 @@ def test_interpolate_with_nested_structures():
 
 
 def test_interpolate_with_special_characters():
-    task = Task(
-        description="Test special characters in dicts",
-        expected_output="Data: {special_data}",
-    )
+    # Removed unused task variable
 
     input_data = {
         "special_data": {
@@ -1188,10 +1171,7 @@ def test_interpolate_with_special_characters():
 
 
 def test_interpolate_mixed_types():
-    task = Task(
-        description="Test mixed type interpolation",
-        expected_output="Mixed: {data}",
-    )
+    # Removed unused task variable
 
     input_data = {
         "data": {
@@ -1214,10 +1194,7 @@ def test_interpolate_mixed_types():
 
 
 def test_interpolate_complex_combination():
-    task = Task(
-        description="Test complex combination",
-        expected_output="Report: {report}",
-    )
+    # Removed unused task variable
 
     input_data = {
         "report": [
@@ -1243,10 +1220,7 @@ def test_interpolate_complex_combination():
 
 
 def test_interpolate_invalid_type_validation():
-    task = Task(
-        description="Test invalid type validation",
-        expected_output="Should never reach here",
-    )
+    # Removed unused task variable
 
     # Test with invalid top-level type
     with pytest.raises(ValueError) as excinfo:
@@ -1268,10 +1242,7 @@ def test_interpolate_invalid_type_validation():
 
 
 def test_interpolate_custom_object_validation():
-    task = Task(
-        description="Test custom object rejection",
-        expected_output="Should never reach here",
-    )
+    # Removed unused task variable
 
     class CustomObject:
         def __init__(self, value):
@@ -1304,10 +1275,7 @@ def test_interpolate_custom_object_validation():
 
 
 def test_interpolate_valid_complex_types():
-    task = Task(
-        description="Test valid complex types",
-        expected_output="Validation should pass",
-    )
+    # Removed unused task variable
 
     # Valid complex structure
     valid_data = {
@@ -1328,10 +1296,7 @@ def test_interpolate_valid_complex_types():
 
 
 def test_interpolate_edge_cases():
-    task = Task(
-        description="Test edge cases",
-        expected_output="Edge case handling",
-    )
+    # Removed unused task variable
 
     # Test empty dict and list
     assert interpolate_only("{}", {"data": {}}) == "{}"
@@ -1347,10 +1312,7 @@ def test_interpolate_edge_cases():
 
 
 def test_interpolate_valid_types():
-    task = Task(
-        description="Test valid types including null and boolean",
-        expected_output="Should pass validation",
-    )
+    # Removed unused task variable
 
     # Test with boolean and null values (valid JSON types)
     valid_data = {
