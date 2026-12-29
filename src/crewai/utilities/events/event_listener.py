@@ -378,10 +378,18 @@ class EventListener(BaseEventListener):
 
         @crewai_event_bus.on(LLMGuardrailStartedEvent)
         def on_llm_guardrail_started(source, event: LLMGuardrailStartedEvent):
+            # ``guardrail`` is declared as ``Union[str, Callable]`` on the event, but
+            # ``LLMGuardrailStartedEvent.__init__`` always normalizes it to a string
+            # (description for guardrail objects, source code for callables). Narrow
+            # the type explicitly so slicing/len() below are valid for type checkers
+            # while keeping the runtime value unchanged.
+            guardrail = (
+                event.guardrail
+                if isinstance(event.guardrail, str)
+                else str(event.guardrail)
+            )
             guardrail_name = (
-                event.guardrail[:50] + "..."
-                if len(event.guardrail) > 50
-                else event.guardrail
+                guardrail[:50] + "..." if len(guardrail) > 50 else guardrail
             )
 
             self.formatter.handle_guardrail_started(guardrail_name, event.retry_count)
