@@ -2,3 +2,4 @@ exclude = [
     "templates",
     "__init__.py",
 ]
+force-exclude = true
