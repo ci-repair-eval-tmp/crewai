@@ -1,4 +1,4 @@
-from typing import Any, Callable, Optional, Union
+from typing import Any, Optional
 
 from crewai.utilities.events.base_events import BaseEvent
 
@@ -7,12 +7,13 @@ class LLMGuardrailStartedEvent(BaseEvent):
     """Event emitted when a guardrail task starts
 
     Attributes:
-        guardrail: The guardrail callable or LLMGuardrail instance
+        guardrail: The guardrail description, normalized to a string from a
+            string, callable, or LLMGuardrail/HallucinationGuardrail instance
         retry_count: The number of times the guardrail has been retried
     """
 
     type: str = "llm_guardrail_started"
-    guardrail: Union[str, Callable]
+    guardrail: str
     retry_count: int
 
     def __init__(self, **data):
@@ -21,14 +22,13 @@ class LLMGuardrailStartedEvent(BaseEvent):
         from crewai.tasks.llm_guardrail import LLMGuardrail
         from crewai.tasks.hallucination_guardrail import HallucinationGuardrail
 
-        super().__init__(**data)
+        guardrail = data.get("guardrail")
+        if isinstance(guardrail, (LLMGuardrail, HallucinationGuardrail)):
+            data["guardrail"] = guardrail.description.strip()
+        elif callable(guardrail):
+            data["guardrail"] = getsource(guardrail).strip()
 
-        if isinstance(self.guardrail, LLMGuardrail) or isinstance(
-            self.guardrail, HallucinationGuardrail
-        ):
-            self.guardrail = self.guardrail.description.strip()
-        elif isinstance(self.guardrail, Callable):
-            self.guardrail = getsource(self.guardrail).strip()
+        super().__init__(**data)
 
 
 class LLMGuardrailCompletedEvent(BaseEvent):
