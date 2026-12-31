@@ -350,7 +350,7 @@ class LLM(BaseLLM):
         stream: bool = False,
         batch_mode: bool = False,
         batch_size: Optional[int] = None,
-        batch_timeout: Optional[int] = 300,
+        batch_timeout: int = 300,
         **kwargs,
     ):
         self.model = model
@@ -380,8 +380,8 @@ class LLM(BaseLLM):
         self.batch_mode = batch_mode
         self.batch_size = batch_size or 10
         self.batch_timeout = batch_timeout
-        self._batch_requests = []
-        self._current_batch_job = None
+        self._batch_requests: List[Dict[str, Any]] = []
+        self._current_batch_job: Optional[str] = None
 
         litellm.drop_params = True
 
@@ -474,7 +474,7 @@ class LLM(BaseLLM):
         
         formatted_messages = self._format_messages_for_provider(messages)
         
-        request = {
+        request: Dict[str, Any] = {
             "contents": [],
             "generationConfig": {
                 "temperature": self.temperature,
